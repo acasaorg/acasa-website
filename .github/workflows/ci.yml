@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
@@ -18,17 +19,17 @@ jobs:
     name: Fast
     permissions:
       contents: read
-    uses: acasaorg/.github/.github/workflows/fast.yml@f2ccc29592afbe9262e9e12659181e5ab92150b3 # main
+    uses: acasaorg/.github/.github/workflows/fast.yml@b62b9e75fae8de3a16f2cf20a1ef2c4b2f453db6 # main
   security:
     name: Security
     permissions:
       contents: read
-    uses: acasaorg/.github/.github/workflows/security.yml@f2ccc29592afbe9262e9e12659181e5ab92150b3 # main
+    uses: acasaorg/.github/.github/workflows/security.yml@b62b9e75fae8de3a16f2cf20a1ef2c4b2f453db6 # main
   docs:
     name: Docs
     permissions:
       contents: read
-    uses: acasaorg/.github/.github/workflows/docs.yml@f2ccc29592afbe9262e9e12659181e5ab92150b3 # main
+    uses: acasaorg/.github/.github/workflows/docs.yml@b62b9e75fae8de3a16f2cf20a1ef2c4b2f453db6 # main
   result:
     name: CI result
     if: ${{ always() }}
