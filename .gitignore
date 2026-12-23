@@ -1,0 +1,5 @@
+# Local settings and secrets
+.env
+.env.*
+mise.local.toml
+.claude/settings.local.json

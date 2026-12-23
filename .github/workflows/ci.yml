@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "49 4 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  fast:
+    name: Fast
+    permissions:
+      contents: read
+    uses: acasaorg/.github/.github/workflows/fast.yml@f2ccc29592afbe9262e9e12659181e5ab92150b3 # main
+  security:
+    name: Security
+    permissions:
+      contents: read
+    uses: acasaorg/.github/.github/workflows/security.yml@f2ccc29592afbe9262e9e12659181e5ab92150b3 # main
+  docs:
+    name: Docs
+    permissions:
+      contents: read
+    uses: acasaorg/.github/.github/workflows/docs.yml@f2ccc29592afbe9262e9e12659181e5ab92150b3 # main
+  result:
+    name: CI result
+    if: ${{ always() }}
+    needs: [fast, security, docs]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Fail unless every check passed
+        env:
+          PASSED: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
+        run: test "$PASSED" = true
