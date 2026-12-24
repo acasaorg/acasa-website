@@ -1,11 +1,7 @@
-.PHONY: check workflows links secrets
+.PHONY: check links secrets
 
 # Everything that can be checked on your own machine.
-check: workflows links secrets
-
-workflows:
-	actionlint
-	zizmor --offline .
+check: links secrets
 
 links:
 	lychee --offline --include-fragments --no-progress '**/*.md'

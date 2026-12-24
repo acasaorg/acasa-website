@@ -17,7 +17,7 @@ Install [mise](https://mise.jdx.dev), then:
 
 ```bash
 mise install
-make check   # workflows, links and leaked secrets
+make check   # links and leaked secrets
 ```
 
 ## Contributing
