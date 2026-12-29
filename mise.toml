@@ -3,6 +3,7 @@ lockfile = true
 
 [tools]
 betterleaks = "2.0.3"
+bun = "1.5.0"
 lychee = "0.24.2"
 osv-scanner = "2.8.1"
 shellcheck = "0.12.0"

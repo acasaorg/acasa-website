@@ -1,5 +1,21 @@
 # Local settings and secrets
 .env
 .env.*
+!.env.example
 mise.local.toml
 .claude/settings.local.json
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Cloudflare Wrangler
+.wrangler/
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.log
