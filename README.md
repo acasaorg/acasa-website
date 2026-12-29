@@ -26,4 +26,4 @@ Read the [contribution guide](https://github.com/acasaorg/.github/blob/main/CONT
 
 ## Licence
 
-[Apache-2.0](LICENSE)
+[AGPL-3.0-or-later](LICENSE)
