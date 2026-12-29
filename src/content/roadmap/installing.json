@@ -1,0 +1,9 @@
+{
+  "title": "One-line installer",
+  "description": "Guided installation on Linux hardware without manual package or service setup.",
+  "status": "in-progress",
+  "icon": "download",
+  "order": 60,
+  "linkLabel": "acasaorg/acasa",
+  "linkUrl": "https://github.com/acasaorg/acasa"
+}

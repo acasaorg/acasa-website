@@ -1,0 +1,9 @@
+{
+  "title": "Backup and restore",
+  "description": "Encrypted copies of your important data with verified restore flows.",
+  "status": "planned",
+  "icon": "shield",
+  "order": 20,
+  "linkLabel": "acasaorg/acasa",
+  "linkUrl": "https://github.com/acasaorg/acasa"
+}

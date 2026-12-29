@@ -1,0 +1,9 @@
+{
+  "title": "Everyday files",
+  "description": "Store, browse, and share files across devices on your home network.",
+  "status": "planned",
+  "icon": "folder",
+  "order": 40,
+  "linkLabel": "acasaorg/acasa",
+  "linkUrl": "https://github.com/acasaorg/acasa"
+}

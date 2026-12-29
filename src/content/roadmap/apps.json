@@ -1,0 +1,9 @@
+{
+  "title": "Home apps",
+  "description": "Install and update self-hosted apps with safe rollbacks and no manual configuration files.",
+  "status": "planned",
+  "icon": "grid",
+  "order": 30,
+  "linkLabel": "acasaorg/acasa",
+  "linkUrl": "https://github.com/acasaorg/acasa"
+}

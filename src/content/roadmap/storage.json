@@ -1,0 +1,9 @@
+{
+  "title": "Storage management",
+  "description": "Add drives, monitor disk health, and plan storage changes safely.",
+  "status": "planned",
+  "icon": "hard-drive",
+  "order": 50,
+  "linkLabel": "acasaorg/acasa",
+  "linkUrl": "https://github.com/acasaorg/acasa"
+}

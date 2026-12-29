@@ -1,0 +1,9 @@
+{
+  "title": "Remote access",
+  "description": "Reach your home files and apps safely when away from home, without opening ports by hand.",
+  "status": "planned",
+  "icon": "network",
+  "order": 10,
+  "linkLabel": "acasaorg/acasa",
+  "linkUrl": "https://github.com/acasaorg/acasa"
+}

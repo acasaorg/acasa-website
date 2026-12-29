@@ -1,0 +1,10 @@
+{
+  "title": "Website and manual foundation",
+  "description": "Static site, searchable manual structure, GitHub Releases sync, blog, and roadmap at orga.casa.",
+  "status": "completed",
+  "dateLabel": "12/29/2026",
+  "icon": "globe",
+  "order": 70,
+  "linkLabel": "acasaorg/acasa-website",
+  "linkUrl": "https://github.com/acasaorg/acasa-website"
+}
