@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/lib/site';
+
+const releases = (await getCollection('releases')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
+
+function formatDate(date: Date): string {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+---
+
+<BaseLayout
+  title="Releases"
+  description="Published releases and changelogs synced from acasaorg/acasa on GitHub."
+>
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 py-14 sm:py-20">
+    <header class="flex flex-wrap items-end justify-between gap-4 pb-10 border-b border-[var(--acasa-border)]">
+      <div class="max-w-2xl">
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--acasa-text)]">
+          Releases
+        </h1>
+        <p class="mt-3 text-base sm:text-lg leading-relaxed text-[var(--acasa-text-muted)]">
+          Release notes pulled at build time from published tags in{' '}
+          <a
+            href={`${SITE.acasaRepoUrl}/releases`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--acasa-text)] underline decoration-[var(--acasa-pink)] decoration-2 underline-offset-4"
+          >
+            acasaorg/acasa
+          </a>
+          .
+        </p>
+      </div>
+      <a
+        href="/releases/rss.xml"
+        class="inline-flex items-center gap-1.5 rounded-full border border-[var(--acasa-border)] bg-[var(--acasa-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--acasa-text-muted)] no-underline transition hover:text-[var(--acasa-text)]"
+      >
+        RSS feed
+      </a>
+    </header>
+
+    {
+      releases.length === 0 ? (
+        <div class="mt-10 rounded-2xl border border-[var(--acasa-border)] bg-[var(--acasa-surface)] p-8 sm:p-10">
+          <h2 class="text-lg font-semibold text-[var(--acasa-text)]">No public releases yet</h2>
+          <p class="mt-2 text-sm sm:text-base leading-relaxed text-[var(--acasa-text-muted)] max-w-xl">
+            acasa has not published its first release tag yet. Once a release is published in{' '}
+            <code>acasaorg/acasa</code>, it will appear here automatically on the next site build.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="/roadmap/"
+              class="inline-flex items-center rounded-xl bg-[var(--acasa-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--acasa-on-accent)] no-underline hover:bg-[var(--acasa-accent-hover)]"
+            >
+              View roadmap
+            </a>
+            <a
+              href={`${SITE.acasaRepoUrl}/releases`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center rounded-xl border border-[var(--acasa-border)] bg-[var(--acasa-surface-subtle)] px-5 py-2.5 text-sm font-medium text-[var(--acasa-text)] no-underline hover:border-[var(--acasa-text-muted)]"
+            >
+              Check GitHub releases
+            </a>
+          </div>
+        </div>
+      ) : (
+        <ol class="mt-10 space-y-6 list-none p-0">
+          {releases.map((release) => (
+            <li class="rounded-2xl border border-[var(--acasa-border)] bg-[var(--acasa-surface)] p-6 transition-[border-color] hover:border-[var(--acasa-text-muted)]">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="rounded-md border border-[var(--acasa-border)] bg-[var(--acasa-surface-subtle)] px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--acasa-text)]">
+                    {release.data.tag}
+                  </span>
+                  {release.data.prerelease && (
+                    <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300">
+                      Pre-release
+                    </span>
+                  )}
+                </div>
+                <time
+                  datetime={release.data.publishedAt.toISOString()}
+                  class="text-xs text-[var(--acasa-text-muted)]"
+                >
+                  {formatDate(release.data.publishedAt)}
+                </time>
+              </div>
+
+              <h2 class="mt-3 text-xl font-semibold tracking-tight text-[var(--acasa-text)]">
+                <a
+                  href={`/releases/${release.id}/`}
+                  class="text-inherit no-underline hover:text-[var(--acasa-accent)]"
+                >
+                  {release.data.title}
+                </a>
+              </h2>
+
+              <p class="mt-2 text-sm leading-relaxed text-[var(--acasa-text-muted)]">
+                {release.data.summary}
+              </p>
+
+              <div class="mt-4 flex flex-wrap items-center gap-4 text-xs font-medium">
+                <a
+                  href={`/releases/${release.id}/`}
+                  class="text-[var(--acasa-text)] underline decoration-[var(--acasa-pink)] decoration-2 underline-offset-4 hover:text-[var(--acasa-text-muted)]"
+                >
+                  Read release notes &rarr;
+                </a>
+                <a
+                  href={release.data.htmlUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--acasa-text-muted)] no-underline hover:text-[var(--acasa-text)]"
+                >
+                  View on GitHub
+                </a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </div>
+</BaseLayout>

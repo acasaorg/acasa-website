@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const releases = await getCollection('releases');
+  return releases.map((release) => ({
+    params: { slug: release.id },
+    props: { release },
+  }));
+}
+
+const { release } = Astro.props;
+const { Content } = await render(release);
+
+const formattedDate = release.data.publishedAt.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={`Release ${release.data.tag}`} description={release.data.summary}>
+  <article class="mx-auto max-w-3xl px-4 sm:px-6 py-14 sm:py-20">
+    <a
+      href="/releases/"
+      class="inline-flex items-center gap-1 text-sm font-medium text-[var(--acasa-text-muted)] no-underline hover:text-[var(--acasa-text)]"
+    >
+      &larr; All releases
+    </a>
+
+    <header class="mt-6 pb-8 border-b border-[var(--acasa-border)]">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="rounded-md border border-[var(--acasa-border)] bg-[var(--acasa-surface-subtle)] px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--acasa-text)]">
+          {release.data.tag}
+        </span>
+        {
+          release.data.prerelease && (
+            <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-300">
+              Pre-release
+            </span>
+          )
+        }
+        <time datetime={release.data.publishedAt.toISOString()} class="text-sm text-[var(--acasa-text-muted)]">
+          {formattedDate}
+        </time>
+      </div>
+
+      <h1 class="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--acasa-text)]">
+        {release.data.title}
+      </h1>
+
+      <div class="mt-4">
+        <a
+          href={release.data.htmlUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm font-medium text-[var(--acasa-text)] underline decoration-[var(--acasa-pink)] decoration-2 underline-offset-4"
+        >
+          View release and assets on GitHub
+        </a>
+      </div>
+    </header>
+
+    <div class="acasa-prose mt-8">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
