@@ -1,0 +1,242 @@
+@layer base, starlight, theme, components, utilities;
+
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@import '@fontsource-variable/google-sans';
+@import '@fontsource/google-sans-code/400.css';
+@import '@fontsource/google-sans-code/500.css';
+@import '@fontsource/google-sans-code/600.css';
+
+@theme {
+  --font-sans: 'Google Sans Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Neutral charcoal/grey scale (Tailscale + acasa tokens) with only soft light pink (#f8b5cb) accent */
+  --color-accent-50: #f7f7f9;
+  --color-accent-100: #ececf0;
+  --color-accent-200: #f8b5cb;
+  --color-accent-300: #f8b5cb;
+  --color-accent-400: #d4d4dc;
+  --color-accent-500: #595962;
+  --color-accent-600: #26262a;
+  --color-accent-700: #222226;
+  --color-accent-800: #1c1c21;
+  --color-accent-900: #16161b;
+  --color-accent-950: #111114;
+
+  --color-gray-50: #faf9f7;
+  --color-gray-100: #f2f2f5;
+  --color-gray-200: #e6e6ec;
+  --color-gray-300: #d4d4dc;
+  --color-gray-400: #a2a2ad;
+  --color-gray-500: #707078;
+  --color-gray-600: #595962;
+  --color-gray-700: #34343d;
+  --color-gray-800: #26262a;
+  --color-gray-900: #202026;
+  --color-gray-950: #111114;
+}
+
+@layer base {
+  :root {
+    --acasa-bg: #faf9f7;
+    --acasa-surface: #ffffff;
+    --acasa-surface-subtle: #efeff3;
+    --acasa-border: #dcdce2;
+    --acasa-text: #222226;
+    --acasa-text-muted: #595962;
+    --acasa-pink: #f8b5cb;
+    --acasa-pink-soft: #f8b5cb3d;
+    --acasa-accent: #26262a;
+    --acasa-accent-hover: #383840;
+    --acasa-on-accent: #ffffff;
+    --acasa-btn-secondary: #e8e8ee;
+    --acasa-btn-secondary-hover: #dcdce4;
+    --acasa-btn-secondary-text: #222226;
+    --acasa-header-height: 4.75rem;
+  }
+
+  :root[data-theme='dark'] {
+    --acasa-bg: #111114;
+    --acasa-surface: #1a1a1f;
+    --acasa-surface-subtle: #202026;
+    --acasa-border: #31313a;
+    --acasa-text: #f4f4f6;
+    --acasa-text-muted: #a2a2ad;
+    --acasa-pink: #f8b5cb;
+    --acasa-pink-soft: #f8b5cb24;
+    --acasa-accent: #f4f4f6;
+    --acasa-accent-hover: #e2e2e8;
+    --acasa-on-accent: #16161a;
+    --acasa-btn-secondary: #26262d;
+    --acasa-btn-secondary-hover: #32323c;
+    --acasa-btn-secondary-text: #f4f4f6;
+  }
+
+  html {
+    background-color: var(--acasa-bg);
+    color: var(--acasa-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--acasa-bg);
+    color: var(--acasa-text);
+  }
+}
+
+/* Tailscale neutral Starlight theme with subtle light-pink accent */
+@layer utilities {
+  :root {
+    --sl-nav-height: var(--acasa-header-height);
+    --sl-font: var(--font-sans);
+    --sl-font-mono: var(--font-mono);
+    --sl-content-width: 48rem;
+    --sl-sidebar-width: 17.5rem;
+    --sl-color-bg: var(--acasa-bg);
+    --sl-color-bg-nav: var(--acasa-bg);
+    --sl-color-bg-sidebar: var(--acasa-bg);
+    --sl-color-hairline: var(--acasa-border);
+    --sl-color-hairline-light: var(--acasa-border);
+    --sl-color-hairline-shade: var(--acasa-border);
+    --sl-color-text: var(--acasa-text);
+    --sl-color-text-accent: var(--acasa-text);
+  }
+
+  :root[data-theme='light'] {
+    --sl-color-bg: #faf9f7;
+    --sl-color-bg-nav: rgba(250, 249, 247, 0.92);
+    --sl-color-bg-sidebar: #faf9f7;
+    --sl-color-bg-inline-code: #efeff3;
+    --sl-color-accent-low: #f8b5cb40;
+    --sl-color-accent: #26262a;
+    --sl-color-accent-high: #222226;
+  }
+
+  :root[data-theme='dark'] {
+    --sl-color-bg: #111114;
+    --sl-color-bg-nav: rgba(17, 17, 20, 0.92);
+    --sl-color-bg-sidebar: #111114;
+    --sl-color-bg-inline-code: #202026;
+    --sl-color-accent-low: #f8b5cb24;
+    --sl-color-accent: #f8b5cb;
+    --sl-color-accent-high: #f8b5cb;
+    --sl-color-text-accent: #f8b5cb;
+  }
+}
+
+/* Two-tone neutral grey accent on hero highlight (no underline) */
+.acasa-hero-accent {
+  color: #6c6c76;
+}
+
+:root[data-theme='dark'] .acasa-hero-accent {
+  color: #9e9eaa;
+}
+
+/* Editorial typography & Starlight polish */
+.sl-markdown-content {
+  line-height: 1.72;
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+  text-decoration-color: var(--acasa-pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.sl-markdown-content code:not(pre code) {
+  border-radius: 0.375rem;
+  border: 1px solid var(--acasa-border);
+  padding: 0.125rem 0.375rem;
+  font-size: 0.875em;
+}
+
+/* Prose styling for non-Starlight markdown pages (Blog & Releases) */
+.acasa-prose {
+  color: var(--acasa-text);
+  line-height: 1.75;
+  font-size: 1.03rem;
+}
+
+.acasa-prose > * + * {
+  margin-top: 1.15rem;
+}
+
+.acasa-prose h2 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 2.25rem;
+}
+
+.acasa-prose h3 {
+  font-size: 1.175rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.75rem;
+}
+
+.acasa-prose a {
+  color: var(--acasa-text);
+  text-decoration: underline;
+  text-decoration-color: var(--acasa-pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.acasa-prose ul,
+.acasa-prose ol {
+  padding-left: 1.4rem;
+}
+
+.acasa-prose ul {
+  list-style: disc;
+}
+
+.acasa-prose ol {
+  list-style: decimal;
+}
+
+.acasa-prose li + li {
+  margin-top: 0.35rem;
+}
+
+.acasa-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--acasa-surface-subtle);
+  border: 1px solid var(--acasa-border);
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.35rem;
+}
+
+.acasa-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  background-color: var(--acasa-surface-subtle);
+  border: 1px solid var(--acasa-border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+}
+
+.acasa-prose pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}

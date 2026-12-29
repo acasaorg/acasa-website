@@ -1,0 +1,208 @@
+---
+import { SITE } from '@/lib/site';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<footer class:list={['acasa-footer', compact && 'acasa-footer--compact']}>
+  <div class:list={['acasa-footer-inner', !compact && 'mx-auto max-w-6xl px-4 sm:px-6']}>
+    <div class="acasa-footer-grid">
+      <div class="acasa-footer-col">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/roadmap/">Roadmap</a></li>
+          <li><a href="/releases/">Releases</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="acasa-footer-col">
+        <h3>Documentation</h3>
+        <ul>
+          <li><a href="/docs/">User Manual</a></li>
+          <li><a href="/docs/manual/getting-started/">Before the first release</a></li>
+          <li>
+            <a
+              href={`${SITE.acasaRepoUrl}/blob/main/docs/README.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Server Docs
+            </a>
+          </li>
+          <li>
+            <a
+              href={`${SITE.acasaRepoUrl}/blob/main/docs/architecture/build-order.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Build Order
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="acasa-footer-col">
+        <h3>Repositories</h3>
+        <ul>
+          <li>
+            <a href={SITE.githubOrgUrl} target="_blank" rel="noopener noreferrer">
+              acasaorg
+            </a>
+          </li>
+          <li>
+            <a href={SITE.acasaRepoUrl} target="_blank" rel="noopener noreferrer">
+              acasa
+            </a>
+          </li>
+          <li>
+            <a href={SITE.websiteRepoUrl} target="_blank" rel="noopener noreferrer">
+              acasa-website
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="acasa-footer-col">
+        <h3>Feeds &amp; Licence</h3>
+        <ul>
+          <li><a href="/releases/rss.xml">Releases RSS</a></li>
+          <li><a href="/blog/rss.xml">Blog RSS</a></li>
+          <li>
+            <a
+              href={`${SITE.websiteRepoUrl}/blob/main/LICENSE`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              AGPL-3.0-or-later
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acasa-footer-bottom">
+      <span class="acasa-footer-note">
+        acasa &middot; No tracking, no third-party scripts &middot; AGPL-3.0-or-later
+      </span>
+
+      <div class="acasa-footer-icons">
+        <a
+          href={SITE.githubOrgUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="acasaorg on GitHub"
+          title="GitHub"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 0.5C5.65 0.5 0.5 5.65 0.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35 0.5 12 0.5Z"
+            />
+          </svg>
+        </a>
+        <a href="/releases/rss.xml" aria-label="Releases RSS feed" title="Releases RSS">
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 11a9 9 0 0 1 9 9"></path>
+            <path d="M4 4a16 16 0 0 1 16 16"></path>
+            <circle cx="5" cy="19" r="1"></circle>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .acasa-footer {
+    border-top: 1px solid var(--acasa-border);
+    background-color: var(--acasa-bg);
+    padding: 4rem 0 2.5rem;
+    color: var(--acasa-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .acasa-footer--compact {
+    margin-top: 2.5rem;
+    padding: 2.25rem 0 0.75rem;
+  }
+
+  .acasa-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .acasa-footer-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .acasa-footer-col h3 {
+    margin: 0 0 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--acasa-text);
+  }
+
+  .acasa-footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .acasa-footer-col a {
+    color: var(--acasa-text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .acasa-footer-col a:hover {
+    color: var(--acasa-text);
+  }
+
+  .acasa-footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--acasa-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .acasa-footer-icons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .acasa-footer-icons a {
+    color: var(--acasa-text-muted);
+    transition: color 0.15s ease;
+  }
+
+  .acasa-footer-icons a:hover {
+    color: var(--acasa-text);
+  }
+</style>
