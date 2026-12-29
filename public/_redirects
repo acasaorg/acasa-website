@@ -1,0 +1,5 @@
+# Alpha installer redirect: serves install/install.sh directly from acasaorg/acasa main
+# using a temporary 302 so clients do not permanently cache the redirect target.
+# After the first official release, replace this with a build-time static dist/install.sh
+# fetched from the latest published GitHub Release asset.
+/install.sh https://raw.githubusercontent.com/acasaorg/acasa/main/install/install.sh 302
